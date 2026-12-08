@@ -1,0 +1,119 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Grouping Loss After Recalibration: Effects of Predictor Strength and Predictive Averaging | Johannes Gaus </title> <meta name="author" content="Johannes Gaus"> <meta name="description" content="A calibrated model can give the same score to cases where an event is much more likely in one than the other. Grouping loss measures how much those underlying probabilities differ."> <meta name="keywords" content="uncertainty quantification, machine learning, assistive robotics, human intention prediction, computer science"> <meta property="og:site_name" content="Johannes Gaus"> <meta property="og:type" content="website"> <meta property="og:title" content="Johannes Gaus | Grouping Loss After Recalibration: Effects of Predictor Strength and Predictive Averaging"> <meta property="og:url" content="https://jo997.github.io/papers/grouping-loss/"> <meta property="og:description" content="A calibrated model can give the same score to cases where an event is much more likely in one than the other. Grouping loss measures how much those underlying probabilities differ."> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Grouping Loss After Recalibration: Effects of Predictor Strength and Predictive Averaging"> <meta name="twitter:description" content="A calibrated model can give the same score to cases where an event is much more likely in one than the other. Grouping loss measures how much those underlying probabilities differ."> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Johannes Gaus"
+        },
+        "url": "https://jo997.github.io/papers/grouping-loss/",
+        "@type": "WebSite",
+        "description": "A calibrated model can give the same score to cases where an event is much more likely in one than the other. Grouping loss measures how much those underlying probabilities differ.",
+        "headline": "Grouping Loss After Recalibration: Effects of Predictor Strength and Predictive Averaging",
+        
+        "sameAs": ["https://github.com/jo997","https://www.linkedin.com/in/jgaus1"],
+        
+        "name": "Johannes Gaus",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 1080px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%A4%96&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://jo997.github.io/papers/grouping-loss/"> <script src="/assets/js/theme.js?v=7af685e2ba20b37fef545c97b8064050"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Johannes Gaus </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/research/">research </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/play/">play </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <link rel="stylesheet" href="/assets/css/academic.css"> <article class="academic-page"> <header class="academic-hero paper-detail-hero"> <p class="academic-kicker">Transactions on Machine Learning Research</p> <h1>Grouping Loss After Recalibration: Effects of Predictor Strength and Predictive Averaging</h1> <p class="academic-lead">A calibrated model can give the same score to cases where an event is much more likely in one than the other. Grouping loss measures how much those underlying probabilities differ.</p> <p class="paper-byline">Johannes A. Gaus · Winfried Ilg · Daniel Haeufle</p> <div class="academic-actions"> <a class="academic-button primary" href="https://openreview.net/forum?id=nSLuW2hFNF" rel="external nofollow noopener" target="_blank">Read on OpenReview</a> <a class="academic-button" href="/papers/grouping-loss/study-guide/">Read the full study guide</a> <a class="academic-button" href="/publications/">All publications</a> </div> </header> <div class="paper-walkthrough" data-paper-walkthrough=""> <div class="paper-chapters"> <section class="paper-chapter" aria-labelledby="the-same-score" data-paper-step=""> <h2 id="the-same-score">Two situations, one score</h2> <p>Imagine a robot predicting whether someone will reach for a cup in the next two seconds. A person already preparing to move might reach 85% of the time. A person who is only looking at the cup might reach 35% of the time. If both situations occur equally often, a model that always predicts 60% is perfectly calibrated for this example. The score still gives the robot no way to tell the two situations apart.</p> <figure class="paper-figure" data-paper-figure=""> <figcaption>A reach within two seconds</figcaption> <ul class="paper-figure-rows"> <li class="paper-figure-row"> <span>Preparing to move</span> <strong>85%</strong> <span class="paper-bar" aria-hidden="true"><span style="--paper-bar-width: 85%"></span></span> </li> <li class="paper-figure-row"> <span>Looking at the cup</span> <strong>35%</strong> <span class="paper-bar" aria-hidden="true"><span style="--paper-bar-width: 35%"></span></span> </li> <li class="paper-figure-row"> <span>Single score for both</span> <strong>60%</strong> <span class="paper-bar" aria-hidden="true"><span style="--paper-bar-width: 60%"></span></span> </li> </ul> <p class="paper-figure-note">Illustrative probabilities from the paper’s opening example.</p> </figure> </section> <section class="paper-chapter" aria-labelledby="recalibration" data-paper-step=""> <h2 id="recalibration">Changing a score leaves its group intact</h2> <p>Grouping loss measures how much the true event probability varies among inputs with the same score. In the cup example, the two probabilities lie 0.25 above and below their shared average, so the binary grouping loss is 0.25² = 0.0625. A strictly monotone transformation can relabel a score, but every input with that score moves with it. An improved predictor can instead assign distinct scores if it uses information that the original score discarded.</p> <p class="paper-formula">GL = E[Var(η(X) | S)]</p> <p>For a single event, η(X) is its true probability given the input and S is the reported score. The paper adds the corresponding losses over classes. </p> <figure class="paper-figure" data-paper-figure=""> <figcaption>What happens to the two situations?</figcaption> <ul class="paper-figure-rows"> <li class="paper-figure-row"> <span>Original predictor</span> <strong>Same score</strong> </li> <li class="paper-figure-row"> <span>Strictly monotone recalibration</span> <strong>Same group</strong> </li> <li class="paper-figure-row"> <span>Predictor that distinguishes cues</span> <strong>Separate groups</strong> </li> </ul> </figure> </section> <section class="paper-chapter" aria-labelledby="score-audit" data-paper-step=""> <h2 id="score-audit">What the Brier score can tell us</h2> <p>The Brier score averages squared probability errors. Comparing two predictors on the same population cancels the irreducible part of that error. After class-wise recalibration, the remaining score difference consists of the grouping-loss difference plus the difference in residual calibration loss. This gives a certified interval only if valid population bounds on the calibration terms are available. With real data, judges may disagree and each input’s true class probabilities are unknown. CIFAR-10H annotator responses provide a proxy that the paper evaluates separately from its representation-based diagnostic.</p> <p class="paper-formula">ΔBrier<sub>recal</sub> = ΔGrouping loss + ΔCalibration loss<sub>recal</sub></p> <p>Here Δ is the reference predictor’s loss minus the comparison predictor’s loss. A positive Δ grouping loss favors the comparison predictor. </p> <figure class="paper-figure" data-paper-figure=""> <figcaption>Interpreting the score comparison</figcaption> <ul class="paper-figure-rows"> <li class="paper-figure-row"> <span>Synthetic data with known probabilities</span> <strong>Population check</strong> </li> <li class="paper-figure-row"> <span>Repeated human judgments</span> <strong>Proxy</strong> </li> <li class="paper-figure-row"> <span>Residual calibration estimated from data</span> <strong>Diagnostic</strong> </li> </ul> </figure> </section> <section class="paper-chapter" aria-labelledby="evidence" data-paper-step=""> <h2 id="evidence">What stronger predictors and ensembles changed</h2> <p>On CIFAR-10H, five-member ResNet-18 ensembles lowered proxy grouping loss in all eight training blocks, by 0.0130 on average. A stronger single network could also do better than an ensemble. Label smoothing went the other way: proxy grouping loss increased while accuracy stayed nearly the same. In a separate abstention experiment, the system kept the 90% most confident predictions. Error among those predictions fell from 1.94% to 1.19%. Swapping confidence rankings and predicted labels indicated that most of the gain came from choosing which cases to keep. This experiment does not establish that lower grouping loss caused the ranking improvement.</p> <figure class="paper-figure" data-paper-figure=""> <figcaption>Error among predictions kept at 90% coverage</figcaption> <ul class="paper-figure-rows"> <li class="paper-figure-row"> <span>Single model</span> <strong>1.94%</strong> <span class="paper-bar" aria-hidden="true"><span style="--paper-bar-width: 77.6%"></span></span> </li> <li class="paper-figure-row"> <span>Five-member ensemble</span> <strong>1.19%</strong> <span class="paper-bar" aria-hidden="true"><span style="--paper-bar-width: 47.6%"></span></span> </li> </ul> <p class="paper-figure-note">Figure 7 of the paper. Bars share a 0–2.5% scale.</p> </figure> </section> </div> <div class="paper-visual" aria-hidden="true"> <div class="paper-visual-progress"><span data-paper-progress=""></span></div> <div data-paper-visual=""></div> </div> </div> <nav class="paper-nav" aria-label="More research"> <a href="/research/#recent-projects">← Recent projects</a> <a href="/papers/drift-monitoring/">Next: Beyond Drift Detection →</a> </nav> </article> <script defer src="/assets/js/paper-walkthrough.js"></script> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Johannes Gaus. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. Last updated: December 08, 2026. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "research",
+          description: "Research on uncertainty-aware machine learning, human intention prediction, and reliable assistive robotics.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "Research publications and preprints by Johannes Gaus.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "Academic experience, education, teaching, service, and technical background.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-play",
+          title: "play",
+          description: "Act or Hold, a small game about deciding when a robot should trust an uncertain prediction.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/play/";
+          },
+        },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6A%61%67%39%39@%67%6D%78.%6E%65%74", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/jo997", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/jgaus1", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
