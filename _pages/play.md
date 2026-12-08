@@ -15,7 +15,7 @@ description: "Act or Hold, a small game about deciding when a robot should trust
     <div class="signal-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="academic-kicker">Interactive demo</div>
     <h1>Act or Hold.</h1>
-    <p class="academic-lead">This small game asks when a robot should trust a prediction. Read the noisy sensor estimate and its reported confidence, then decide whether the assistive robot should act or wait. Confidence can be misleading, so consider the spread of the estimate as well.</p>
+    <p class="academic-lead">You decide when the robot assists. Look at where the sensor readings cluster and how confident the model is, then choose Act or Hold.</p>
   </section>
 
   <section class="game-wrap">

@@ -1,23 +1,70 @@
 ---
-layout: page
-title: SUPER
+layout: default
+title: "SUPER: Risk Assessment in Visual-Inertial Odometry"
 permalink: /papers/super/
-description: A visual explanation of sensitivity-based risk assessment in visual-inertial odometry.
 nav: false
+venue: "Under review"
+authors: "Johannes A. Gaus · Daniel Häufle · Woo-Jeong Baek"
+paper_url: "https://arxiv.org/abs/2512.14189"
+paper_label: "Read on arXiv"
+description: "SUPER uses quantities an odometry system already computes to warn when its estimated trajectory is becoming unreliable."
+next_paper:
+  url: /papers/guard/
+  title: "GUARD"
+steps:
+  - id: pose-tracking
+    title: "Early signs of unreliable motion estimates"
+    text: >-
+      Visual-inertial odometry estimates motion from camera images and inertial measurements. It may keep producing a plausible path as image features disappear or their geometry becomes less informative. In deployment, the true trajectory is usually unavailable, so a warning must come from the estimator itself.
+    figure:
+      caption: "What the estimator has at runtime"
+      rows:
+        - label: "Camera and inertial observations"
+          value: "Available"
+        - label: "Residuals and optimization matrices"
+          value: "Available"
+        - label: "Ground-truth trajectory"
+          value: "Used for evaluation"
+  - id: sensitivity
+    title: "How sensitive is the estimated pose?"
+    text: >-
+      Near a solution, linearizing an optimization problem lets us estimate how a small change in the inputs would move the solution. A poorly constrained direction may amplify a small disturbance. SUPER uses Schur complement blocks of the Gauss–Newton normal matrix to capture how uncertainty propagates through the coupled estimation problem.
+    equation: "H Δx ≈ −Δg"
+    math_note: "In a local linear approximation, H describes the curvature of the optimization problem and Δg is a change in its gradient. Δx is the resulting change in the estimated state."
+    figure:
+      caption: "The same disturbance can have different effects"
+      rows:
+        - label: "Well-constrained geometry"
+          value: "Smaller change in the estimate"
+        - label: "Weakly constrained geometry"
+          value: "Larger change in the estimate"
+      note: "Conceptual illustration of sensitivity."
+  - id: warning
+    title: "When the warning triggers recovery"
+    text: >-
+      The risk indicator uses residual magnitude, geometric conditioning, and recent trends. A brief disturbance need not trigger the same response as a sustained rise in risk. The paper tests a policy that stops or relocalizes when the signal stays elevated, using sequence-specific thresholds in that evaluation.
+    figure:
+      caption: "From a frame score to a response"
+      rows:
+        - label: "Each frame"
+          value: "Estimate risk"
+        - label: "Across recent frames"
+          value: "Check persistence"
+        - label: "Sustained high risk"
+          value: "Stop or relocalize"
+  - id: evaluation
+    title: "What the benchmarks show"
+    text: >-
+      The paper evaluates the indicator on EuRoC, KITTI, and TUM-VI, including observations with injected noise or occlusion. The reported implementation adds less than 0.2% backend CPU cost. The score serves as a warning signal for the tested settings. A new deployment would still need to choose and evaluate its own recovery policy.
+    figure:
+      caption: "Evaluation at a glance"
+      rows:
+        - label: "Benchmarks"
+          value: "EuRoC, KITTI, TUM-VI"
+        - label: "Additional CPU cost"
+          value: "<0.2%"
+        - label: "Example response"
+          value: "Stop or relocalize"
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
-<div class="academic-page">
-  <section class="academic-hero paper-detail-hero"><div class="signal-orbit" aria-hidden="true"><span></span><span></span><span></span></div><div class="academic-kicker">2026 · Currently under review</div><h1>SUPER</h1><p class="academic-lead">A lightweight warning signal for visual-inertial odometry, extracted from the optimizer before the trajectory visibly fails.</p><p class="paper-byline">Johannes A. Gaus · Daniel Häufle · Woo-Jeong Baek</p><div class="academic-actions"><a class="academic-button primary" href="https://arxiv.org/abs/2512.14189">Read on arXiv</a><a class="academic-button" href="{{ '/publications/' | relative_url }}">All publications</a></div></section>
-  <div class="paper-film"><video autoplay muted loop playsinline controls preload="metadata" aria-label="Animated explanation of sensitivity-based odometry risk"><source src="{{ '/assets/video/papers/super.mp4' | relative_url }}" type="video/mp4"></video></div>
-  <div class="paper-equation"><span class="equation-label">Sensitivity reveals fragility</span><span class="equation">Δx* ≈ −H<sup>−1</sup> · (∂g/∂θ) · Δθ</span><p>A small perturbation Δθ can produce a large change in the estimated state x* when the optimizer is sensitive. SUPER turns this local sensitivity structure into an online warning of future trajectory degradation.</p></div>
-  <div class="paper-story-grid">
-    <article class="paper-story"><span class="story-number">01 · PROBLEM</span><h2>Visible drift appears too late</h2><p>Visual-inertial odometry can degrade before a large trajectory error becomes visible. Recovery therefore requires an earlier online risk signal.</p></article>
-    <article class="paper-story"><span class="story-number">02 · INSIGHT</span><h2>The optimizer already contains evidence</h2><p>SUPER reads sensitivity information from the estimator's own optimization structure, avoiding extra sensors, retraining, or a backend-specific uncertainty model.</p></article>
-    <article class="paper-story"><span class="story-number">03 · ACTION</span><h2>Warn, then recover</h2><p>The risk score forecasts degradation and can trigger a recovery behavior before accumulated drift compromises the trajectory.</p></article>
-    <article class="paper-story"><span class="story-number">04 · COST</span><h2>Designed for real time</h2><p>The method adds less than 0.2 percent CPU overhead, preserving the computational budget of the underlying odometry system.</p></article>
-  </div>
-  <div class="paper-takeaway"><span class="takeaway-mark">⌁</span><div><strong>Engineering result</strong><span>SUPER uses optimizer sensitivity as an early warning, identifying risk before trajectory error becomes large enough to trigger an alarm.</span></div></div>
-  <nav class="paper-nav"><a href="{{ '/papers/gpca/' | relative_url }}">← GP-CA</a><a href="{{ '/papers/guard/' | relative_url }}">Next: GUARD →</a></nav>
-</div>
-<script defer src="{{ '/assets/js/academic.js' | relative_url }}"></script>
+{% include_relative _walkthrough.liquid %}

@@ -1,23 +1,75 @@
 ---
-layout: page
-title: Beyond Drift Detection
+layout: default
+title: "Beyond Drift Detection"
 permalink: /papers/drift-monitoring/
-description: A visual explanation of deployment authorization for selective prediction.
 nav: false
+venue: "NeurIPS 2026 Workshop on Trustworthy AI for Good · Paris"
+authors: "Johannes A. Gaus · Yaroslava Nalivayko · Isabell Wochner · Winfried Ilg · Daniel Haeufle"
+paper_url: "https://openreview.net/forum?id=K7XYZERwq7"
+paper_label: "Read on OpenReview"
+description: "A drift alarm tells you that the data changed. This paper asks whether the system can still use its current rule for acting and deferring."
+next_paper:
+  url: /papers/failure-ranking/
+  title: "When Failure Ranking Misses Intervention Value"
+steps:
+  - id: the-policy
+    title: "Can the system keep using its threshold?"
+    text: >-
+      Imagine an activity recognition system that handles confident predictions automatically and sends the rest for review. A new sensor or a change in user behavior can shift its score distribution. The deployed rule may still work. It may also look accurate because it now accepts too few predictions or defers cases where review adds little.
+    figure:
+      caption: "Three ways a threshold can fail"
+      rows:
+        - label: "Accepted cases"
+          value: "Too many errors"
+        - label: "Autonomous coverage"
+          value: "Too few cases accepted"
+        - label: "Deferred cases"
+          value: "Too little benefit from review"
+  - id: three-checks
+    title: "Check the deployed threshold and its alternatives"
+    text: >-
+      At a checkpoint, the proposed monitor evaluates the current threshold and possible replacements. A candidate needs to meet three conditions together. Selective risk measures the errors among accepted predictions. Coverage measures how often the system acts on its own. Deferral value asks whether the cases sent for review are a better use of that review capacity than cases chosen at random.
+    equation: "R(τ) ≤ r<sub>max</sub>, C(τ) ≥ c<sub>min</sub>, ΔV(τ) ≥ v<sub>min</sub>"
+    math_note: "The monitor compares risk R, coverage C, and excess deferral value ΔV with the chosen limits."
+    figure:
+      caption: "Illustrative threshold at a checkpoint"
+      rows:
+        - label: "Risk ≤ 5%"
+          value: "4%, passes"
+        - label: "Coverage ≥ 70%"
+          value: "75%, passes"
+        - label: "Deferral value ≥ 0"
+          value: "−0.01, fails"
+      note: "Illustrative limits and measurements. Passing the first two checks alone would authorize this threshold."
+  - id: operational-action
+    title: "From monitoring to an operational decision"
+    text: >-
+      The controller can keep the current threshold, authorize a replacement, watch for more evidence, escalate or collect labels, or revoke autonomy. Continuing and retuning authorize autonomous operation. Watching and escalating give the system a way to handle uncertainty about the evidence itself.
+    figure:
+      caption: "Five possible responses"
+      rows:
+        - label: "Current threshold passes"
+          value: "Continue"
+        - label: "A replacement passes"
+          value: "Retune"
+        - label: "Evidence is incomplete"
+          value: "Watch or escalate"
+        - label: "Autonomy cannot be justified"
+          value: "Revoke"
+  - id: window-results
+    title: "What the deployment replay showed"
+    text: >-
+      In the PAMAP2 wearable activity-recognition evaluation, risk-only retuning authorized thresholds that failed the full set of feasibility checks in 54 of 1,200 windows. The guarded approach recorded zero such authorizations. These counts describe the replay under the study’s criteria and depend on the evidence available at each checkpoint.
+    figure:
+      caption: "Observed infeasible authorizations"
+      rows:
+        - label: "Risk-only retuning"
+          value: "54"
+          bar: 90
+        - label: "Guarded monitoring and retuning"
+          value: "0"
+          bar: 0
+      note: "PAMAP2 evaluation, 1,200 windows. Bars share a 0–60 count scale."
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
-<div class="academic-page">
-  <section class="academic-hero paper-detail-hero"><div class="signal-orbit" aria-hidden="true"><span></span><span></span><span></span></div><div class="academic-kicker">NeurIPS 2026 AI4GOOD · Paris</div><h1>Beyond Drift Detection</h1><p class="academic-lead">A distribution shift is only an alarm. A deployed system needs to know whether to continue, retune, watch, escalate, or revoke autonomy.</p><p class="paper-byline">Johannes A. Gaus · Yaroslava Nalivayko · Isabell Wochner · Winfried Ilg · Daniel Haeufle</p><div class="academic-actions"><a class="academic-button primary" href="https://openreview.net/forum?id=K7XYZERwq7">Read on OpenReview</a><a class="academic-button" href="{{ '/publications/' | relative_url }}">All publications</a></div></section>
-  <div class="paper-film"><video autoplay muted loop playsinline controls preload="metadata" aria-label="Animated explanation of deployment monitoring for selective prediction"><source src="{{ '/assets/video/papers/drift-monitoring.mp4' | relative_url }}" type="video/mp4"></video></div>
-  <div class="paper-equation"><span class="equation-label">A threshold is authorized only if</span><span class="equation">R(τ) ≤ r<sub>max</sub> &nbsp; ∧ &nbsp; C(τ) ≥ c<sub>min</sub> &nbsp; ∧ &nbsp; ΔV(τ) ≥ v<sub>min</sub></span><p>A candidate threshold must jointly satisfy maximum selective risk, minimum autonomous coverage, and minimum deferral-targeting value. If the deployed threshold fails, the controller searches for a replacement before suspending autonomy.</p></div>
-  <div class="paper-story-grid">
-    <article class="paper-story"><span class="story-number">01 · GAP</span><h2>A drift alarm cannot authorize action</h2><p>Changed data do not necessarily invalidate a threshold. Conversely, acceptable risk can coexist with deferrals that target the wrong cases.</p></article>
-    <article class="paper-story"><span class="story-number">02 · FRAMEWORK</span><h2>Monitor the whole threshold set</h2><p>At each checkpoint, the controller evaluates selective risk, autonomous coverage, and deferral-targeting value for the deployed threshold and possible replacements.</p></article>
-    <article class="paper-story"><span class="story-number">03 · DECISION</span><h2>Five operational actions</h2><p>The evidence yields Continue, Retune, Watch, Escalate or Relabel, or Hard Revoke. Only the first two authorize autonomous operation.</p></article>
-    <article class="paper-story"><span class="story-number">04 · EVIDENCE</span><h2>Guarded retuning avoids unsafe authorization</h2><p>On PAMAP2, risk-only retuning produces 54 observed infeasible authorizations. Deployment monitoring and guarded retuning produce zero across 1,200 evaluated windows.</p></article>
-  </div>
-  <div class="paper-takeaway"><span class="takeaway-mark">◫</span><div><strong>Operational consequence</strong><span>Monitoring should determine whether selective autonomy remains justified and which threshold can be authorized, rather than merely reporting that the data changed.</span></div></div>
-  <nav class="paper-nav"><a href="{{ '/papers/failure-ranking/' | relative_url }}">← Failure Ranking</a><a href="{{ '/research/' | relative_url }}">Research overview →</a></nav>
-</div>
-<script defer src="{{ '/assets/js/academic.js' | relative_url }}"></script>
+{% include_relative _walkthrough.liquid %}

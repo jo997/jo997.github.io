@@ -3,14 +3,6 @@
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Keep the explanatory films still for visitors who request less motion.
-  if (reduce) {
-    document.querySelectorAll(".paper-film video").forEach(function (video) {
-      video.removeAttribute("autoplay");
-      video.pause();
-    });
-  }
-
   // Assemble mailto links from split attributes so scrapers do not see the address.
   document.querySelectorAll("[data-mail-user]").forEach(function (a) {
     var addr = a.getAttribute("data-mail-user") + "@" + a.getAttribute("data-mail-domain");

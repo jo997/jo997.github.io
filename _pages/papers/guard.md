@@ -1,23 +1,68 @@
 ---
-layout: page
-title: GUARD
+layout: default
+title: "GUARD: Uncertainty-Aware Collision Avoidance"
 permalink: /papers/guard/
-description: A visual explanation of uncertainty-aware perception and transparent control for safe robotics.
 nav: false
+venue: "IROS 2026 submission"
+authors: "Johannes A. Gaus · Junheon Yoon · Woo-Jeong Baek · Seungwon Choi · Suhan Park · Jaeheung Park"
+paper_url: "https://arxiv.org/abs/2509.23312"
+paper_label: "Read on arXiv"
+description: "GUARD uses uncertainty about an obstacle’s location to decide how much room a robot arm should leave and how quickly it should move."
+next_paper:
+  url: /papers/grouping-loss/
+  title: "Grouping Loss After Recalibration"
+steps:
+  - id: the-obstacle
+    title: "Collision avoidance starts with a perception estimate"
+    text: >-
+      A robot arm following a path needs to know where nearby obstacles are. The controller can plan around an estimated obstacle position, but that position may be unreliable when point clouds are noisy or only partially visible. GUARD connects that uncertainty to the controller’s constraints and speed.
+    figure:
+      caption: "From perception to motion"
+      rows:
+        - label: "Point clouds"
+          value: "Estimate obstacle pose"
+        - label: "Registration"
+          value: "Estimate uncertainty and its sources"
+        - label: "Predictive controller"
+          value: "Adjust clearance and speed"
+  - id: perception
+    title: "Use the likely source to adjust registration"
+    text: >-
+      The perception module aligns point clouds with iterative closest point (ICP). It uses residuals and concept scores to estimate uncertainty and the probable causes. When the evidence warrants an update, probabilistic kernel optimization adjusts the alignment parameters within allowed bounds. If the control deadline is close, the method can skip that adaptation step.
+    figure:
+      caption: "When the registration looks unreliable"
+      rows:
+        - label: "Sufficient evidence"
+          value: "Adjust registration parameters"
+        - label: "Deadline approaching"
+          value: "Use the current uncertainty estimate"
+        - label: "A cause persists"
+          value: "Consider changing viewpoint"
+  - id: clearance
+    title: "How uncertainty changes clearance and speed"
+    text: >-
+      The model-predictive contouring controller tries to keep the arm near its reference path while limiting collision risk. As the perception risk score increases, GUARD enlarges the effective obstacle radius and safety margin, raises the penalty for relaxing barrier constraints, and lowers the desired speed.
+    equation: "r<sub>effective</sub> = r<sub>obstacle</sub> + κ<sub>r</sub>ρ"
+    math_note: "Here ρ is the bounded perception risk score and κr sets how much the effective radius grows with risk."
+    figure:
+      caption: "The same obstacle, different clearance"
+      rows:
+        - label: "Lower perception risk"
+          value: "Less added clearance"
+        - label: "Higher perception risk"
+          value: "More clearance and lower speed"
+      note: "The rows show the direction of the adjustment, not measured distances."
+  - id: testing
+    title: "Tests on point clouds and a robot arm"
+    text: >-
+      The paper compares point-cloud alignment on synthetic shapes and studies a seven-joint robot arm following a 3D path near a moving obstacle. The alignment experiments show a trade-off between residual error and computation time. The arm experiment shows how the controller adapts to uncertainty. Safety still depends on the perception estimates, the controller’s approximations, and its assumptions.
+    figure:
+      caption: "Two parts of the evaluation"
+      rows:
+        - label: "Synthetic point clouds"
+          value: "Alignment residuals and runtime"
+        - label: "Arm near a moving obstacle"
+          value: "Robot-to-obstacle distance"
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
-<div class="academic-page">
-  <section class="academic-hero paper-detail-hero"><div class="signal-orbit" aria-hidden="true"><span></span><span></span><span></span></div><div class="academic-kicker">IROS 2026 submission · Safe robotics</div><h1>GUARD</h1><p class="academic-lead">GUARD combines flexible learning with transparent model-based control for real-time collision avoidance.</p><p class="paper-byline">Johannes A. Gaus · Junheon Yoon · Woo-Jeong Baek · Seungwon Choi · Suhan Park · Jaeheung Park</p><div class="academic-actions"><a class="academic-button primary" href="https://arxiv.org/abs/2509.23312">Read on arXiv</a><a class="academic-button" href="{{ '/publications/' | relative_url }}">All publications</a></div></section>
-  <div class="paper-film"><video autoplay muted loop playsinline controls preload="metadata" aria-label="Animated explanation of uncertainty-aware collision avoidance"><source src="{{ '/assets/video/papers/guard.mp4' | relative_url }}" type="video/mp4"></video></div>
-  <div class="paper-equation"><span class="equation-label">Risk enters the control constraint</span><span class="equation">u* = arg min<sub>u</sub> J(u), &nbsp; d(robot, obstacle) ≥ m(U)</span><p>The controller minimizes its motion cost <em>J</em> while maintaining a safety margin <em>m</em>. As perception uncertainty <em>U</em> grows, the required margin grows too, bending the planned path away from ambiguous obstacles.</p></div>
-  <div class="paper-story-grid">
-    <article class="paper-story"><span class="story-number">01 · TENSION</span><h2>Flexible versus inspectable</h2><p>End-to-end learning adapts well but obscures safety reasoning. Traditional control is transparent but depends on perception assumptions that may fail.</p></article>
-    <article class="paper-story"><span class="story-number">02 · SYSTEM</span><h2>Two strengths, one loop</h2><p>GUARD combines reactive model-predictive contouring control with point-cloud registration that attributes uncertainty sources online.</p></article>
-    <article class="paper-story"><span class="story-number">03 · LEARNING</span><h2>Update only what matters</h2><p>Active learning and probabilistic kernel optimization provide sample-efficient, real-time uncertainty attribution.</p></article>
-    <article class="paper-story"><span class="story-number">04 · BEHAVIOR</span><h2>Uncertainty changes the path</h2><p>The controller remains explicit while perceived risk reshapes collision-avoidance decisions, keeping safety-critical behavior inspectable.</p></article>
-  </div>
-  <div class="paper-takeaway"><span class="takeaway-mark">◇</span><div><strong>Design principle</strong><span>Learning estimates the uncertainty, while model-predictive control determines the motion. The interface between them remains visible and testable.</span></div></div>
-  <nav class="paper-nav"><a href="{{ '/papers/super/' | relative_url }}">← SUPER</a><a href="{{ '/papers/failure-ranking/' | relative_url }}">Next: Failure Ranking →</a></nav>
-</div>
-<script defer src="{{ '/assets/js/academic.js' | relative_url }}"></script>
+{% include_relative _walkthrough.liquid %}

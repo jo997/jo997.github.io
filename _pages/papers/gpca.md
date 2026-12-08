@@ -1,23 +1,68 @@
 ---
-layout: page
-title: Human-Interpretable Uncertainty Explanations
+layout: default
+title: "Human-Interpretable Uncertainty Explanations for Point Cloud Registration"
 permalink: /papers/gpca/
-description: A visual explanation of GP-CA for point-cloud registration uncertainty.
 nav: false
+venue: "ICRA 2026 · Vienna"
+authors: "Johannes A. Gaus · Loris Schneider · Yitian Shi · Jongseok Lee · Rania Rayyes · Rudolph Triebel"
+paper_url: "https://arxiv.org/abs/2509.18786"
+paper_label: "Read on arXiv"
+description: "When two 3D scans fail to align, an explanation of the uncertainty can suggest what to try next."
+next_paper:
+  url: /papers/super/
+  title: "SUPER"
+steps:
+  - id: alignment
+    title: "Why two scans might fail to align"
+    text: >-
+      A point cloud is a set of 3D points sampled from a scene. Iterative Closest Point (ICP) repeatedly matches points and updates the estimated transformation between two scans. Noisy measurements, a poor starting pose, and limited overlap can all lead to a bad alignment. These causes can look similar if the only output is a single uncertainty score.
+    figure:
+      caption: "Three causes, three possible checks"
+      rows:
+        - label: "Noisy points"
+          value: "Inspect the measurements"
+        - label: "Poor starting pose"
+          value: "Improve the initial guess"
+        - label: "Limited overlap"
+          value: "Look for a more informative view"
+      note: "Example responses an operator could try."
+  - id: attributing-causes
+    title: "How GP-CA identifies likely causes"
+    text: >-
+      Gaussian Process Concept Attribution (GP-CA) uses learned representations of point clouds and examples of recognizable failure sources. It estimates uncertainty and associates it with interpretable concepts. A concept score describes evidence for a cause such as limited overlap. The method also estimates how uncertain the concept prediction itself is.
+    figure:
+      caption: "Two outputs with different meanings"
+      rows:
+        - label: "Concept score"
+          value: "How strongly is a source supported?"
+        - label: "Predictive variance"
+          value: "How uncertain is that attribution?"
+  - id: learning
+    title: "Use uncertain cases to choose what to label"
+    text: >-
+      Labeling every registration attempt is expensive. Active learning selects informative cases for annotation, and the added examples can help the model identify sources of uncertainty that it did not describe before. This links the uncertainty estimate to a concrete next step in training.
+    figure:
+      caption: "The labeling loop"
+      rows:
+        - label: "Estimate"
+          value: "Concept scores and uncertainty"
+        - label: "Query"
+          value: "An informative registration"
+        - label: "Update"
+          value: "Fit with the new label"
+  - id: experiments
+    title: "Test the explanations on a robot"
+    text: >-
+      The study evaluates GP-CA on three public datasets and in a real robot experiment. It compares attribution accuracy, runtime, and how quickly performance improves as labels are added. The experiments connect the explanation to practical recovery, where identifying the dominant problem can guide another registration attempt.
+    figure:
+      caption: "How the method was evaluated"
+      rows:
+        - label: "Public data"
+          value: "Three datasets"
+        - label: "Physical system"
+          value: "Robot experiment"
+        - label: "Ablations"
+          value: "Test design choices"
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
-<div class="academic-page">
-  <section class="academic-hero paper-detail-hero"><div class="signal-orbit" aria-hidden="true"><span></span><span></span><span></span></div><div class="academic-kicker">ICRA 2026 · Vienna</div><h1>Human-Interpretable Uncertainty Explanations</h1><p class="academic-lead">Point-cloud registration should report its uncertainty and identify the physical source that caused it.</p><p class="paper-byline">Johannes A. Gaus · Loris Schneider · Yitian Shi · Jongseok Lee · Rania Rayyes · Rudolph Triebel</p><div class="academic-actions"><a class="academic-button primary" href="https://arxiv.org/abs/2509.18786">Read on arXiv</a><a class="academic-button" href="{{ '/publications/' | relative_url }}">All publications</a></div></section>
-  <div class="paper-film"><video autoplay muted loop playsinline controls preload="metadata" aria-label="Animated explanation of uncertainty attribution in point-cloud registration"><source src="{{ '/assets/video/papers/gpca.mp4' | relative_url }}" type="video/mp4"></video></div>
-  <div class="paper-equation"><span class="equation-label">Uncertainty as attributable concepts</span><span class="equation">U(x) ≈ Σ<sub>k</sub> a<sub>k</sub>(x) · c<sub>k</sub></span><p>Instead of returning only total uncertainty <em>U</em>, GP-CA expresses it through concept contributions <em>a<sub>k</sub></em>: how much sensor noise, initialization, overlap, and other interpretable causes contribute in this registration.</p></div>
-  <div class="paper-story-grid">
-    <article class="paper-story"><span class="story-number">01 · PROBLEM</span><h2>Registration fails for different reasons</h2><p>Sensor noise, initialization error, occlusion, and limited overlap can all break ICP. A scalar uncertainty alone cannot tell the robot how to recover.</p></article>
-    <article class="paper-story"><span class="story-number">02 · METHOD</span><h2>Gaussian Process Concept Attribution</h2><p>GP-CA learns a mapping from registration behavior to interpretable concepts, quantifying uncertainty while attributing it to known error sources.</p></article>
-    <article class="paper-story"><span class="story-number">03 · LEARNING</span><h2>Discover failures efficiently</h2><p>Active learning requests labels for informative cases, allowing the system to identify new sources of uncertainty from relatively few examples.</p></article>
-    <article class="paper-story"><span class="story-number">04 · VALIDATION</span><h2>From benchmarks to a real robot</h2><p>Experiments on three public datasets and a real robotic system show accurate attribution, fast runtime, and recovery behavior that makes perception more robust.</p></article>
-  </div>
-  <div class="paper-takeaway"><span class="takeaway-mark">⌁</span><div><strong>Why attribution matters</strong><span>An uncertainty explanation becomes actionable when it names the cause. Limited overlap, a poor initial pose, and noisy sensing each call for a different recovery.</span></div></div>
-  <nav class="paper-nav"><a href="{{ '/papers/when-to-act/' | relative_url }}">← When to Act</a><a href="{{ '/papers/super/' | relative_url }}">Next: SUPER →</a></nav>
-</div>
-<script defer src="{{ '/assets/js/academic.js' | relative_url }}"></script>
+{% include_relative _walkthrough.liquid %}

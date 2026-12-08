@@ -1,23 +1,68 @@
 ---
-layout: page
-title: When Failure Ranking Misses Intervention Value
+layout: default
+title: "When Failure Ranking Misses Intervention Value"
 permalink: /papers/failure-ranking/
-description: A visual explanation of intervention-aware calibration for selective prediction.
 nav: false
+venue: "NeurIPS 2026 Workshop on Trustworthy AI for Good · Paris"
+authors: "Johannes A. Gaus · Jhon P. F. Charaja · Winfried Ilg · Daniel Haeufle"
+paper_url: "https://openreview.net/forum?id=pet8zXl6WD"
+paper_label: "Read on OpenReview"
+description: "When review capacity is limited, a model’s most likely errors need not be the best cases to send for help."
+next_paper:
+  url: /papers/confidence-gated-autonomy/
+  title: "Confidence-Gated Robot Autonomy"
+steps:
+  - id: review-budget
+    title: "Two cases compete for one review"
+    text: >-
+      Suppose the first case is likely to be wrong, but a reviewer would have little information to correct it. The second case is less likely to be wrong, but review could avoid a costly error. A score that ranks by failure probability may prefer the first case. Which choice makes sense depends on what the intervention can accomplish and what it costs.
+    figure:
+      caption: "One review slot"
+      rows:
+        - label: "Case A"
+          value: "More likely to fail"
+        - label: "Case B"
+          value: "More to gain from review"
+      note: "Conceptual example. Intervention benefit depends on the application."
+  - id: value-at-a-budget
+    title: "How much does deferral help?"
+    text: >-
+      The paper compares a threshold’s review allocation with random review at the same rate. Let D be 1 for deferred cases and 0 otherwise. Let B be the benefit of intervening for a case. Expected benefit under the policy is E[DB]. At the same rate of random deferral, the average benefit is E[D]E[B]. The difference tells us whether the policy concentrates review where it helps.
+    equation: "ΔV = E[DB] − E[D]E[B] = Cov(D, B)"
+    math_note: "Positive ΔV means the threshold allocates more benefit than random review at the same rate."
+    figure:
+      caption: "Two policies with the same review budget"
+      rows:
+        - label: "Select cases with a threshold"
+          value: "E[DB]"
+        - label: "Send cases at random"
+          value: "E[D]E[B]"
+        - label: "Subtract the two"
+          value: "Excess allocation value"
+  - id: validation
+    title: "Choose a rule for the available review budget"
+    text: >-
+      The threshold-corrected calibration value audit compares prespecified scores and thresholds on calibration data. It evaluates benefit at the operating point and accounts for searching across candidates. Failure AUROC instead measures how well a score ranks errors overall. Its ranking can disagree with the ranking that is useful at a particular review budget.
+    figure:
+      caption: "What each evaluation asks"
+      rows:
+        - label: "Failure AUROC"
+          value: "How well are errors ranked?"
+        - label: "Calibration-time audit"
+          value: "Which policy offers review value?"
+  - id: score-choice
+    title: "What changed on MineThatData"
+    text: >-
+      The paper considers clinical referral, public policy, and activity recognition. In the MineThatData comparison, the audit and failure AUROC selected different scores for 16 of 18 predictors. The reported audit-selected policy achieved 12.5% of the value available to an oracle, while failure-selected policies had negative excess allocation value. The comparison depends on how each task defines the benefit of intervention.
+    figure:
+      caption: "Score selection on MineThatData"
+      rows:
+        - label: "Different scores chosen"
+          value: "16 of 18 predictors"
+        - label: "Audit-selected policy"
+          value: "12.5% of oracle value"
+        - label: "Failure-selected policies"
+          value: "Below random allocation"
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
-<div class="academic-page">
-  <section class="academic-hero paper-detail-hero"><div class="signal-orbit" aria-hidden="true"><span></span><span></span><span></span></div><div class="academic-kicker">NeurIPS 2026 AI4GOOD · Paris</div><h1>When Failure Ranking Misses Intervention Value</h1><p class="academic-lead">A limited review budget should go to cases where intervention helps most, not automatically to cases most likely to be wrong.</p><p class="paper-byline">Johannes A. Gaus · Jhon P. F. Charaja · Winfried Ilg · Daniel Haeufle</p><div class="academic-actions"><a class="academic-button primary" href="https://openreview.net/forum?id=pet8zXl6WD">Read on OpenReview</a><a class="academic-button" href="{{ '/publications/' | relative_url }}">All publications</a></div></section>
-  <div class="paper-film"><video autoplay muted loop playsinline controls preload="metadata" aria-label="Animated explanation of intervention-aware failure ranking"><source src="{{ '/assets/video/papers/failure-ranking.mp4' | relative_url }}" type="video/mp4"></video></div>
-  <div class="paper-equation"><span class="equation-label">The value of targeted deferral</span><span class="equation">ΔV(τ) = Cov(D<sub>τ</sub>, B) = 𝔼[D<sub>τ</sub>B] − 𝔼[D<sub>τ</sub>]𝔼[B]</span><p><em>D<sub>τ</sub></em> marks deferred cases and <em>B</em> is their intervention benefit. Positive excess allocation value means the gate sends more useful cases to review than random deferral with the same budget.</p></div>
-  <div class="paper-story-grid">
-    <article class="paper-story"><span class="story-number">01 · MISMATCH</span><h2>Errors do not have equal value</h2><p>Failure AUROC is appropriate when every corrected error has the same benefit and every review has the same cost. Clinical and public-interest deployments rarely satisfy that assumption.</p></article>
-    <article class="paper-story"><span class="story-number">02 · QUANTITY</span><h2>Excess allocation value</h2><p>The metric asks whether a score sends more intervention benefit to a fixed review budget than random deferral at the same review rate.</p></article>
-    <article class="paper-story"><span class="story-number">03 · AUDIT</span><h2>Threshold-corrected calibration value</h2><p>TCV selects among prespecified scores and thresholds while correcting for multiple comparisons at the actual operating point.</p></article>
-    <article class="paper-story"><span class="story-number">04 · EVIDENCE</span><h2>The selected policy changes</h2><p>On MineThatData, TCV and Failure AUROC choose different scores in 16 of 18 predictors. The TCV policy reaches 12.5 percent of oracle value while failure-selected policies are negative.</p></article>
-  </div>
-  <div class="paper-takeaway"><span class="takeaway-mark">↕</span><div><strong>Decision consequence</strong><span>A good ranking of failures can still allocate help poorly. Evaluation must account for who benefits when the system defers.</span></div></div>
-  <nav class="paper-nav"><a href="{{ '/papers/guard/' | relative_url }}">← GUARD</a><a href="{{ '/papers/drift-monitoring/' | relative_url }}">Next: Beyond Drift Detection →</a></nav>
-</div>
-<script defer src="{{ '/assets/js/academic.js' | relative_url }}"></script>
+{% include_relative _walkthrough.liquid %}

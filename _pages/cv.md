@@ -19,7 +19,7 @@ description: Academic experience, education, teaching, service, and technical ba
     <div class="academic-actions"><a class="academic-button primary" data-mail-user="jag99" data-mail-domain="gmx.net" rel="nofollow" href="#">Email</a><a class="academic-button" href="https://www.linkedin.com/in/jgaus1/">LinkedIn</a><a class="academic-button" href="https://github.com/jo997">GitHub</a><a class="academic-button" href="{{ '/assets/pdf/cv.pdf' | relative_url }}">Download PDF</a></div>
   </section>
 
-  <div class="cv-summary"><div><strong>7</strong><span>research papers</span></div><div><strong>Since 2025</strong><span>Ph.D. researcher</span></div><div><strong>IMPRS-IS</strong><span>doctoral scholar</span></div><div><strong>DE · EN · FR</strong><span>languages</span></div></div>
+  <div class="cv-summary"><div><strong>8</strong><span>research papers</span></div><div><strong>Since 2025</strong><span>Ph.D. researcher</span></div><div><strong>IMPRS-IS</strong><span>doctoral scholar</span></div><div><strong>DE · EN · FR</strong><span>languages</span></div></div>
 
   <section class="cv-section"><h2>Research</h2><div>
     <div class="cv-entry"><time>2025 to present</time><div><h3>Ph.D. Student · University of Tübingen</h3><p>Research on uncertainty-aware machine learning and human-intention prediction in the Neuromechanics and Rehabilitation Robotics group. The work includes iAssistADL, an assistive device for people with neurodegenerative movement disorders.</p></div></div>

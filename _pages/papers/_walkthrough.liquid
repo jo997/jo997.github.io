@@ -1,0 +1,64 @@
+<link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url }}">
+
+<article class="academic-page">
+  <header class="academic-hero paper-detail-hero">
+    <p class="academic-kicker">{{ page.venue | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="academic-lead">{{ page.description | escape }}</p>
+    <p class="paper-byline">{{ page.authors | escape }}</p>
+    <div class="academic-actions">
+      <a class="academic-button primary" href="{{ page.paper_url | escape }}">{{ page.paper_label | escape }}</a>
+      {% if page.guide %}
+        <a class="academic-button" href="{{ page.guide | relative_url }}">Read the full study guide</a>
+      {% endif %}
+      <a class="academic-button" href="{{ '/publications/' | relative_url }}">All publications</a>
+    </div>
+  </header>
+
+  <div class="paper-walkthrough" data-paper-walkthrough>
+    <div class="paper-chapters">
+      {% for step in page.steps %}
+        <section class="paper-chapter" aria-labelledby="{{ step.id }}" data-paper-step>
+          <h2 id="{{ step.id }}">{{ step.title | escape }}</h2>
+          {{ step.text | markdownify }}
+          {% if step.equation %}
+            <p class="paper-formula">{{ step.equation }}</p>
+          {% endif %}
+          {% if step.math_note %}
+            <p>{{ step.math_note | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+          {% endif %}
+          <figure class="paper-figure" data-paper-figure>
+            <figcaption>{{ step.figure.caption | escape }}</figcaption>
+            <ul class="paper-figure-rows">
+              {% for row in step.figure.rows %}
+                <li class="paper-figure-row">
+                  <span>{{ row.label | escape }}</span>
+                  <strong>{{ row.value | escape }}</strong>
+                  {% if row.bar %}
+                    <span class="paper-bar" aria-hidden="true"><span style="--paper-bar-width: {{ row.bar }}%"></span></span>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+            {% if step.figure.note %}
+              <p class="paper-figure-note">{{ step.figure.note | escape }}</p>
+            {% endif %}
+          </figure>
+        </section>
+      {% endfor %}
+    </div>
+    <div class="paper-visual" aria-hidden="true">
+      <div class="paper-visual-progress"><span data-paper-progress></span></div>
+      <div data-paper-visual></div>
+    </div>
+  </div>
+
+  <nav class="paper-nav" aria-label="More research">
+    <a href="{{ '/research/#recent-projects' | relative_url }}">← Recent projects</a>
+    {% if page.next_paper %}
+      <a href="{{ page.next_paper.url | relative_url }}">Next: {{ page.next_paper.title | escape }} →</a>
+    {% endif %}
+  </nav>
+</article>
+
+<script defer src="{{ '/assets/js/paper-walkthrough.js' | relative_url }}"></script>

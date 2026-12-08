@@ -16,7 +16,10 @@ nav_order: 2
     <div class="signal-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="academic-kicker">Publications</div>
     <h1>Research papers</h1>
-    <p class="academic-lead">Publications on calibrated confidence, human-intention prediction, interpretable uncertainty, risk-aware state estimation, and reliable robot autonomy. Each entry includes the paper and a visual explanation of its main idea.</p>
+    <p class="academic-lead">Papers on uncertainty, human intention prediction, and robot autonomy. Each entry links to the original research and a walkthrough of its main ideas.</p>
+    <div class="academic-actions">
+      <a class="academic-button" href="{{ '/papers/grouping-loss/study-guide/' | relative_url }}">Grouping Loss study guide</a>
+    </div>
   </section>
 </div>
 
@@ -26,6 +29,9 @@ nav_order: 2
 
 <div class="publications">
 
-{% bibliography %}
+{% capture publication_list %}{% bibliography %}{% endcapture %}
+{% assign published_paper_prefix = site.url | append: '/papers/' %}
+{% assign local_paper_prefix = '/papers/' | relative_url %}
+{{ publication_list | replace: published_paper_prefix, local_paper_prefix | replace: '>HTML</a>', '>Walkthrough</a>' }}
 
 </div>

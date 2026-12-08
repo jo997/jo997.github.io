@@ -1,0 +1,8 @@
+# Restore the al-folio pages exercised by the integration and visual tests.
+include:
+  - _pages
+  - _posts
+  - _projects
+  - _pages/blog.md
+  - _pages/projects.md
+  - _pages/repositories.md
